@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Museo Virtual — Acceso Web y APK</title>
+  <meta name="description" content="Accede al Museo Virtual en navegador (teclado PC) o descarga el APK para uso en celular." />
+  <style>
+    :root {
+      --bg:#0f1522; --fg:#f5f7fa; --accent:#4fb3ff; --btn:#1f2a44; --btn-hover:#2b3b5e;
+    }
+    html, body { height:100%; margin:0; background:var(--bg); color:var(--fg); font-family:system-ui, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color:var(--accent); }
+    .wrap { display:flex; flex-direction:column; min-height:100vh; }
+    header, footer { padding:14px 18px; }
+    header { display:flex; align-items:center; gap:16px; border-bottom:1px solid #223; }
+    header h1 { font-size:1.1rem; margin:0; }
+    .content { display:grid; grid-template-columns:1fr 360px; gap:16px; padding:16px; }
+    @media (max-width:960px){ .content{ grid-template-columns:1fr; } }
+    .iframe-box { background:#0a0f1a; border:1px solid #203045; border-radius:10px; overflow:hidden; min-height:70vh; }
+    .iframe-box iframe { width:100%; height:70vh; border:0; }
+    .panel { background:#0a0f1a; border:1px solid #203045; border-radius:10px; padding:16px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; background:var(--btn); color:var(--fg); border:1px solid #314260;
+           padding:12px 14px; border-radius:8px; text-decoration:none; font-weight:600; }
+    .btn:focus, .btn:hover { background:var(--btn-hover); outline:2px solid var(--accent); outline-offset:2px; }
+    .kbd { display:inline-block; border:1px solid #314260; border-radius:6px; padding:2px 6px; margin:0 2px; background:#0e1a2b; }
+    ul { margin:0; padding-left:18px; }
+    li { margin:6px 0; }
+    footer { font-size:0.9rem; opacity:0.85; border-top:1px solid #223; }
+    .sr-only { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="titulo">Museo Virtual</h1>
+    <nav aria-label="Acciones rápidas">
+      <a class="btn" href="#accesos" aria-describedby="titulo">Accesos</a>
+      <a class="btn" href="#teclado" aria-describedby="titulo">Teclado PC</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="iframe-box" aria-label="Vista web del Museo Virtual">
+      <!-- Proyecto activo en GitHub Pages (Unity WebGL) -->
+      <iframe
+        title="Proyecto Unity WebGL — Museo Virtual"
+        src="https://viviananinoreyes4-web.github.io/MuseoVirtual/"
+        referrerpolicy="no-referrer"
+        allowfullscreen
+      ></iframe>
+    </section>
+
+    <aside class="panel" id="accesos" aria-labelledby="accesos-titulo">
+      <h2 id="accesos-titulo">Accesos disponibles</h2>
+      <p>Elige cómo quieres explorar el museo según tu dispositivo:</p>
+      <ul>
+        <li>
+          <strong>Acceso navegador (PC/Mac):</strong> Usa el panel izquierdo, está optimizado para teclado.
+        </li>
+        <li>
+          <strong>Acceso móvil (Android):</strong> Descarga el APK e instálalo para una experiencia directa en el celular.
+        </li>
+      </ul>
+
+      <h3 id="descarga">Descarga directa del APK</h3>
+      <p>Al descargar, tu dispositivo puede mostrar un aviso de seguridad por tratarse de un archivo ejecutable.</p>
+      <p>
+        <a
+          class="btn"
+          href="https://drive.google.com/uc?export=download&id=1u1206P3i7-Pbmvcyq6lqxWKbYC297ng0"
+          rel="noopener"
+          target="_blank"
+          aria-describedby="descarga"
+        >
+          Descargar APK (Android)
+        </a>
+      </p>
+
+      <h3 id="teclado">Controles de teclado (PC)</h3>
+      <ul>
+        <li><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> o flechas: movimiento</li>
+        <li><span class="kbd">Espacio</span>: acción/salto (según escena)</li>
+        <li><span class="kbd">Shift</span>: correr</li>
+        <li><span class="kbd">Esc</span>: menú/pausa</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Proyecto educativo. Si algo no carga, recarga la página o verifica tu conexión. Para Android, permite instalar desde orígenes desconocidos en ajustes.</p>
+  </footer>
+</div>
+</body>
+</html>
